@@ -1,0 +1,6 @@
+playwright
+pandas
+pytest
+flask
+scikit-learn
+gunicorn

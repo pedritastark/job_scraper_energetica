@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Jobs Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Navigation / Filters -->
+        <header class="top-bar">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Jobs Logo" style="height: 90px;">
+            </div>
+
+            <div class="search-bar">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search jobs..." onkeyup="filterJobs()">
+            </div>
+
+            <div class="top-filters">
+                <select id="source-filter" onchange="filterJobs()">
+                    <option value="">All Sources</option>
+                    <option value="El Empleo">El Empleo</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                </select>
+
+                <select id="relevance-filter" onchange="filterJobs()">
+                    <option value="0">All Relevance</option>
+                    <option value="40">High Relevance (>40%)</option>
+                    <option value="70">Top Match (>70%)</option>
+                </select>
+
+                <select id="salary-filter" onchange="filterJobs()">
+                    <option value="0">Any Salary</option>
+                    <option value="2000000">> $2M COP</option>
+                    <option value="4000000">> $4M COP</option>
+                    <option value="6000000">> $6M COP</option>
+                    <option value="8000000">> $8M COP</option>
+                </select>
+
+                <select id="remote-filter" onchange="filterJobs()">
+                    <option value="any">Remote: Any</option>
+                    <option value="yes">Remote: Yes</option>
+                    <option value="no">Remote: No</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-layout">
+            <!-- Left Sidebar: Job List -->
+            <aside class="job-list-sidebar">
+                <div class="list-header">
+                    <h2 id="results-count">Loading...</h2>
+                    <span class="sort-label">Sort by: Relevance</span>
+                </div>
+                <div id="job-list" class="job-list-container">
+                    <!-- Job Cards injected here -->
+                </div>
+            </aside>
+
+            <!-- Right Panel: Job Details -->
+            <section class="job-details-panel" id="job-details">
+                <div class="empty-state">
+                    <p>Select a job to view details</p>
+                </div>
+                <!-- Details injected here -->
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

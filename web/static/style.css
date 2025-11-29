@@ -1,0 +1,440 @@
+:root {
+    --bg-color: #f3f4f6;
+    --sidebar-bg: #ffffff;
+    --main-bg: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --accent: #2563eb;
+    /* Blue like the image */
+    --accent-hover: #1d4ed8;
+    --border-color: #e5e7eb;
+    --card-hover: #f9fafb;
+    --selected-bg: #eff6ff;
+    --selected-border: #2563eb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    /* App-like feel */
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Top Bar */
+.top-bar {
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 110px;
+    /* Increased for larger logo */
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    min-width: 200px;
+}
+
+.logo-icon {
+    background: var(--accent);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-bar {
+    flex: 1;
+    max-width: 600px;
+    position: relative;
+}
+
+.search-bar svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent);
+}
+
+.top-filters {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+select {
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: white;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+/* Main Layout */
+.main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    padding: 1.5rem;
+    gap: 1.5rem;
+}
+
+/* Sidebar */
+.job-list-sidebar {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.list-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.sort-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.job-list-container {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-right: 0.5rem;
+}
+
+/* Job Card */
+.job-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.job-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.job-card.selected {
+    border-color: var(--accent);
+    background-color: var(--selected-bg);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.card-company {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.card-badges {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.badge-relevance {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-source {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.badge-salary {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #ffedd5;
+}
+
+.detail-salary {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: #16a34a;
+    font-size: 1.1rem;
+}
+
+/* Right Panel */
+.job-details-panel {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2rem;
+}
+
+.detail-title h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.detail-company {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.apply-btn-large {
+    background: var(--accent);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.apply-btn-large:hover {
+    background: var(--accent-hover);
+}
+
+.detail-section {
+    margin-bottom: 2rem;
+}
+
+.detail-section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detail-section h3 svg {
+    color: var(--accent);
+}
+
+.detail-content {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #374151;
+    white-space: pre-wrap;
+    /* Preserve formatting */
+}
+
+.ai-summary-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.ai-summary-box h3 {
+    color: #0369a1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-container {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Header Stack */
+    .top-bar {
+        height: auto;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    /* Row 1: Logo + Search */
+    /* We need to re-structure HTML slightly or use Flex order/wrap tricks.
+       Current structure: .logo, .search-bar, .top-filters
+       We want Logo + Search on top row? Or Logo on top, Search below?
+       User said: "parte superior el logo con la lupa" (Logo with search)
+       "abajo de ahi los filtros" (Filters below)
+    */
+
+    .logo {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .search-bar {
+        width: 100%;
+        max-width: none;
+    }
+
+    .top-filters {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .top-filters select {
+        flex: 1;
+        min-width: 100px;
+        /* Allow smaller width */
+        font-size: 0.85rem;
+    }
+
+    /* Main Layout - Mobile Split Logic */
+    .main-layout {
+        padding: 0;
+        gap: 0;
+        position: relative;
+    }
+
+    .job-list-sidebar {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    /* Hide sidebar when details are open */
+    .job-list-sidebar.hidden {
+        display: none;
+    }
+
+    .job-details-panel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+        border-radius: 0;
+        border: none;
+        transform: translateX(100%);
+        /* Hidden by default */
+        transition: transform 0.3s ease-in-out;
+        display: block;
+        /* Always block, just moved */
+        padding: 1.5rem;
+    }
+
+    .job-details-panel.active {
+        transform: translateX(0);
+    }
+
+    /* Back Button */
+    .mobile-back-btn {
+        display: flex !important;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        color: var(--accent);
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #eee;
+    }
+}
+
+.mobile-back-btn {
+    display: none;
+}
