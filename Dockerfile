@@ -30,4 +30,5 @@ EXPOSE $PORT
 # We need to run the scraper periodically? 
 # For now, let's just run the web app. The user can trigger scraper manually or we can add a cron.
 # Or we can run the scraper once on startup.
-CMD python -m scraper.main --headless && gunicorn --bind 0.0.0.0:$PORT web.app:app
+# Run scraper in background (&) so gunicorn starts immediately and binds port
+CMD python -m scraper.main --headless & gunicorn --bind 0.0.0.0:$PORT web.app:app
